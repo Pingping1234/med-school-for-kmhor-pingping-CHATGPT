@@ -1,7 +1,8 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import cytoscape from 'cytoscape';
-import * as THREE from 'three';\nimport { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Activity, Network, Plus, Download, CalendarDays, Trophy, FileText, Table2, Box as BoxIcon, Image as ImageIcon, Brain, GraduationCap, Target, BarChart3, ZoomIn, ZoomOut, Maximize, Eye, EyeOff, RotateCcw, ChevronLeft, ChevronRight, Check, Upload, X, Link2 } from 'lucide-react';
 import './style.css';
 
