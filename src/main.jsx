@@ -35,7 +35,8 @@ function App(){
  const [nodes,setNodes]=useState(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x?.nodes?.length?x.nodes:initial}catch{return initial}});
  const [filter,setFilter]=useState('All'),[selected,setSelected]=useState('biomolecules'),[tab,setTab]=useState('Comparison'),[mobilePane,setMobilePane]=useState('graph');
  const [notes,setNotes]=useState(''),[answer,setAnswer]=useState(''),[recallMode,setRecallMode]=useState('Typing Recall'),[cardIndex,setCardIndex]=useState(0),[flipped,setFlipped]=useState(false),[feedback,setFeedback]=useState('');
- const [modelUrl,setModelUrl]=useState('');\n const [image,setImage]=useState(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-occlusion'))?.image||''}catch{return ''}}),[masks,setMasks]=useState(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-occlusion'))?.masks||[]}catch{return []}}),[showAnswers,setShowAnswers]=useState(false),[dragStart,setDragStart]=useState(null),[newNode,setNewNode]=useState(false),[newTitle,setNewTitle]=useState(''),[newSubject,setNewSubject]=useState('BCH212');
+ const [modelUrl,setModelUrl]=useState('');
+ const [image,setImage]=useState(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-occlusion'))?.image||''}catch{return ''}}),[masks,setMasks]=useState(()=>{try{return JSON.parse(localStorage.getItem(KEY+'-occlusion'))?.masks||[]}catch{return []}}),[showAnswers,setShowAnswers]=useState(false),[dragStart,setDragStart]=useState(null),[newNode,setNewNode]=useState(false),[newTitle,setNewTitle]=useState(''),[newSubject,setNewSubject]=useState('BCH212');
  const cyRef=useRef(null),cyInstance=useRef(null),graphBox=useRef(null),viewerRef=useRef(null),threeRef=useRef(null),canvasRef=useRef(null);
  const active=nodes.find(n=>n.id===selected)||nodes[0];
  useEffect(()=>{localStorage.setItem(KEY,JSON.stringify({nodes}));},[nodes]);
